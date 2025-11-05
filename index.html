@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Repository Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>GitHub Repository Explorer</h1>
+      <p>Bir kullanıcı ve repo adı gir, detayları ve aktiviteleri anında gör.</p>
+    </header>
+
+    <main>
+      <section class="controls">
+        <div class="input-row">
+          <label for="owner">Kullanıcı/Organizasyon</label>
+          <input id="owner" type="text" placeholder="ör. vercel" />
+        </div>
+        <div class="input-row">
+          <label for="repo">Repo</label>
+          <input id="repo" type="text" placeholder="ör. next.js" />
+        </div>
+        <div class="input-row">
+          <label for="token">Opsiyonel GitHub Token</label>
+          <input id="token" type="password" placeholder="Daha yüksek limit için kişisel erişim token" />
+        </div>
+        <div class="actions">
+          <button id="loadBtn">Yükle</button>
+          <button id="demoBtn">Demo: vercel/next.js</button>
+        </div>
+        <small class="hint">İpucu: Token zorunlu değildir. Oran sınırını (rate limit) aşarsanız bir <a href="https://github.com/settings/tokens" target="_blank" rel="noreferrer">kişisel erişim token</a> oluşturup buraya girebilirsiniz.</small>
+      </section>
+
+      <section id="status" class="status"></section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Repo Özeti</h2>
+          <div id="repoSummary" class="content"></div>
+        </article>
+
+        <article class="card">
+          <h2>README</h2>
+          <div id="readme" class="content markdown-body"></div>
+        </article>
+
+        <article class="card">
+          <h2>Açık Issue'lar</h2>
+          <div id="issues" class="content list"></div>
+        </article>
+
+        <article class="card">
+          <h2>Son Commit'ler</h2>
+          <div id="commits" class="content list"></div>
+        </article>
+
+        <article class="card">
+          <h2>Yayınlar (Releases)</h2>
+          <div id="releases" class="content list"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>Hazırlayan: GitHub Repository Explorer • Sadece istemci tarafı (static) • <a href="https://docs.github.com/en/rest" target="_blank" rel="noreferrer">GitHub REST API</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
